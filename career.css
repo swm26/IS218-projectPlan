@@ -1,0 +1,17 @@
+/* Extras for the career pages. Loads after ../style.css. */
+.badge{display:inline-block;padding:.1em .6em;border-radius:3px;font-size:.85em;font-weight:600;border:1px solid currentColor;vertical-align:baseline}
+.badge.draft{color:#8a5a00}
+.badge.progress{color:#1f5f8b}
+.badge.done{color:#2b6b3a}
+@media (prefers-color-scheme: dark){
+  .badge.draft{color:#e0b050}
+  .badge.progress{color:#7fb8e6}
+  .badge.done{color:#7fcf94}
+}
+.project{margin:0 0 1.5rem;padding:0 0 1rem;border-bottom:1px solid rgba(128,128,128,.35)}
+.project h3{margin-bottom:.25rem}
+.project dl{margin:.5rem 0 0}
+.project dt{font-weight:600;margin-top:.5rem}
+.project dd{margin:0}
+.resume h3{margin-bottom:.1rem}
+.resume .meta{margin:0 0 .4rem;opacity:.85}
