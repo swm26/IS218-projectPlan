@@ -2,75 +2,317 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Career portfolio | Shawn Murray</title>
-    <meta name="description" content="Shawn Murray: projects, résumé draft and profile links.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="career.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shawn Murray — Portfolio</title>
+  <meta name="description" content="Shawn Murray — Information Technology student at NJIT building web apps, backend systems, and DevOps workflows.">
+  <meta name="theme-color" content="#1a1c2b">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},700)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 
 <body>
-    <nav aria-label="Career pages">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="resume.html">Résumé</a>
-        <a href="profiles.html">Profiles</a>
-        <a href="https://swm26.github.io/IS218-study-tracker/">Study tracker research</a>
-    </nav>
-    <header>
-        <h1>Shawn Murray: career portfolio</h1>
-        <p class="lede">Information systems student at NJIT. This site collects my projects, a résumé draft, and my
-            profiles. Unfinished work is labeled.</p>
-    </header>
-    <main>
-        <h2 id="start">Where to find things</h2>
-        <ul>
-            <li><a href="projects.html">Projects</a>: creative and group case studies, plus links to each repository.
-            </li>
-            <li><a href="resume.html">Résumé</a>: current draft, labeled as a draft.</li>
-            <li><a href="profiles.html">Profiles</a>: my GitHub and LinkedIn.</li>
-        </ul>
+  <a class="skip" href="#work">Skip to the work</a>
+  <div class="sky" aria-hidden="true"></div>
 
-        <h2 id="status">What is finished</h2>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Study session tracker research notes</td>
-                        <td><span class="badge progress">In progress</span> Plan is written; no checks run yet</td>
-                    </tr>
-                    <tr>
-                        <td>Creative case study</td>
-                        <td><span class="badge draft">Draft</span></td>
-                    </tr>
-                    <tr>
-                        <td>Group case study</td>
-                        <td><span class="badge draft">Draft</span></td>
-                    </tr>
-                    <tr>
-                        <td>Résumé</td>
-                        <td><span class="badge draft">Draft</span></td>
-                    </tr>
-                    <tr>
-                        <td>LinkedIn profile</td>
-                        <td><span class="badge draft">Draft</span></td>
-                    </tr>
-                </tbody>
-            </table>
+  <header class="bar">
+    <a class="bar-name" href="index.html">Shawn Murray</a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="resume.html">Résumé</a>
+      <a href="profiles.html">Profiles</a>
+      <a href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener">Study Tracker ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ═════════ HERO: DUSK OVER THE RIDGE ═════════ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="sun" aria-hidden="true"></span>
+      <div class="cloud-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="forest forest-mtn" data-tone="mtn" data-trees="9" data-seed="5" aria-hidden="true"></svg>
+      <svg class="forest forest-far" data-tone="far" data-trees="34" data-seed="3" aria-hidden="true"></svg>
+
+      <div class="fox-run" aria-hidden="true">
+        <svg class="fox-bank" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="trail-ground" fill="#24332d"/></svg>
+        <svg class="fox" viewBox="0 0 64 34" aria-hidden="true">
+          <g fill="#3a2317">
+            <rect class="leg" x="17.5" y="20" width="3" height="14"/>
+            <rect class="leg b" x="22" y="21" width="3" height="13"/>
+            <rect class="leg b" x="38.5" y="21" width="2.8" height="13"/>
+            <rect class="leg" x="43" y="21" width="2.8" height="13"/>
+          </g>
+          <g class="fox-body">
+            <g class="fox-tail">
+              <polygon points="16,17 6,12 1,15 2,20 8,23 17,22" fill="#94502b"/>
+              <polygon points="1,15 4.5,13.4 5.5,18.6 2,20" fill="#d9cbb2"/>
+            </g>
+            <polygon points="15,16 24,13 40,13 46,17 44,23 36,25 22,25 15,22" fill="#a65c2e"/>
+            <polygon points="15,20.5 45,20 44,23 36,25 22,25 15,22" fill="#7f431f"/>
+            <polygon points="44,18 48,19 46.5,23 43,22" fill="#e1d4bd"/>
+            <g class="fox-head">
+              <polygon points="40,13 46,9 47.5,2 50.5,8.5 55,11 62,14 56,17 48,19 44,18" fill="#b0652f"/>
+              <polygon points="46,9 47.5,2 49,8" fill="#5b3019"/>
+              <polygon points="55,14.2 62,14 56,17 51,16.6" fill="#e1d4bd"/>
+              <circle cx="53" cy="12" r=".9" fill="#140b06"/>
+              <circle cx="61.6" cy="14" r=".9" fill="#140b06"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <svg class="forest forest-near" data-tone="near" data-trees="15" data-seed="11" aria-hidden="true"></svg>
+      <canvas class="flies" data-flies="26 .42 .97" aria-hidden="true"></canvas>
+
+      <div class="hero-inner">
+        <div class="hero-top">
+          <h1 id="hero-title" class="hero-name">
+            <span class="line"><span data-board data-github="" data-linkedin="">Shawn</span></span>
+            <span class="line"><span data-board data-github="GitHub" data-linkedin="LinkedIn">Murray</span></span>
+          </h1>
+          <nav class="hero-links" aria-label="Profiles">
+            <a class="orb" href="https://github.com/swm26" target="_blank" rel="noopener" aria-label="GitHub profile" data-key="github">
+              <span class="orb-body"><span class="orb-halo"></span><span class="orb-face">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              </span></span>
+            </a>
+            <a class="orb" href="https://www.linkedin.com/in/shawn-murray-280a5b278/" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-key="linkedin">
+              <span class="orb-body"><span class="orb-halo"></span><span class="orb-face">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3.2" fill="#0a66c2"/><path fill="#fff" d="M5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zM3.555 9h3.564v11.452H3.555zM9.351 9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351z"/></svg>
+              </span></span>
+            </a>
+          </nav>
         </div>
-    </main>
-    <footer>
-        <p>Shawn Murray, IS218 Fall 2026, NJIT. Last updated 12/3/2026. Items marked <span
-                class="badge draft">Draft</span> or <span class="badge progress">In progress</span> are not finished.
-        </p>
-    </footer>
+        <p class="hero-line" data-board data-github="GitHub Profile · swm26" data-linkedin="LinkedIn Profile · Shawn Murray">Web apps, backend systems &amp; DevOps</p>
+      </div>
+
+      <nav class="index" id="work" aria-label="Portfolio index">
+        <a href="#projects"><span>Projects<small>Selected work</small></span></a>
+        <a href="#experience"><span>Résumé<small>Stack &amp; draft</small></span></a>
+        <a href="#status"><span>Status<small>Build log</small></span></a>
+        <a href="profiles.html"><span>Profiles<small>GitHub &amp; LinkedIn</small></span></a>
+        <a href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener"><span>Study Tracker<small>Research notes ↗</small></span></a>
+        <svg class="cricket" viewBox="0 0 20 12" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M7 8 3.5 2.5 2 12"/><path d="M10.5 9.6 9.4 12M13 9.4 14.2 12M15.6 6.4Q18.4 1.6 20 2.6"/></g><ellipse cx="9" cy="8" rx="4.6" ry="2.1" fill="currentColor"/><circle cx="14.2" cy="7.3" r="1.8" fill="currentColor"/></svg>
+      </nav>
+    </section>
+
+    <!-- Ravine transition into World 01 -->
+    <div class="ridge-approach" aria-hidden="true">
+      <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="ravine-light" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox" gradientTransform="rotate(-12 .5 .5)"><stop stop-color="#7a7976"/><stop offset=".42" stop-color="#8e8778"/><stop offset="1" stop-color="#394739"/></linearGradient>
+          <linearGradient id="ravine-mist" x2="0" y2="1"><stop stop-color="#b8b69e" stop-opacity=".42"/><stop offset="1" stop-color="#a1b5a3" stop-opacity="0"/></linearGradient>
+          <path id="approach-pine" d="M0 0l-9 23 5-2-11 23 7-2-14 24 18-4v9h6v-9l18 4-13-24 7 2-11-23 5 2z"/>
+        </defs>
+        <rect width="1200" height="340" fill="url(#ravine-light)"/>
+        <g class="approach-peaks">
+          <path d="M0 158L120 128 201 145 315 94 378 121 448 100 548 142 659 93 727 113 841 50 941 103 1015 78 1200 116V340H0Z" fill="#636d68"/>
+          <path d="M0 185l204-51 94 27 147-30 122 44 116-16 158-109-60 105 99-31 106 35 124-37 90 37v181H0z" fill="#52635b"/>
+          <path d="M0 197q185-43 360-18t350-3q250-46 490-18v62q-249-44-472-3t-386-1Q170 183 0 214z" fill="url(#ravine-mist)"/>
+        </g>
+        <g class="approach-ravine">
+          <path d="M0 71l105 35 82 48 92 12 88 39 85 7 121 44 94 22 109 62H0Z" fill="#384d42"/>
+          <path d="M1200 92l-174 28-117 60-91 14-93 47-80 25-48 38-81 36h684Z" fill="#304438"/>
+          <g fill="#304438"><use href="#approach-pine" transform="translate(157 102) scale(.67)"/><use href="#approach-pine" transform="translate(251 140) scale(.49)"/><use href="#approach-pine" transform="translate(356 181) scale(.3)"/><use href="#approach-pine" transform="translate(407 188) scale(.32)"/><use href="#approach-pine" transform="translate(797 179) scale(.48)"/><use href="#approach-pine" transform="translate(845 158) scale(.59)"/><use href="#approach-pine" transform="translate(1032 80) scale(.75)"/></g>
+        </g>
+        <g class="approach-fringe" fill="#18271e"><path d="M0 186l159 32 120 25 92 43 138 30 51 24H0zm1200-60-95 47-95 32-109 70-101 40-40 25h440z"/><use href="#approach-pine" transform="translate(128 97) scale(2.1)"/><use href="#approach-pine" transform="translate(210 168) scale(1.2)"/><use href="#approach-pine" transform="translate(1001 143) scale(1.4)"/><use href="#approach-pine" transform="translate(1116 59) scale(2)"/></g>
+      </svg>
+    </div>
+
+    <!-- ═════════ 01 · SELECTED WORK (Forest World) ═════════ -->
+    <section class="world-forest" id="projects" aria-labelledby="projects-title" data-sky="#141d19 #0f1813" data-glow="228 237 162 .12 70 10 66 52">
+      <svg class="forest forest-floor" data-tone="floor" data-trees="16" data-seed="21" aria-hidden="true"></svg>
+      <canvas class="flies" data-flies="16 .25 .95" aria-hidden="true"></canvas>
+
+      <header class="sec-head" data-reveal>
+        <p class="sec-kicker">01 · Case Studies &amp; Builds</p>
+        <h2 id="projects-title" class="sec-title" data-drift="x -2.5">Selected <em>Work</em></h2>
+        <p class="sec-sub">Information Technology student at NJIT. This portfolio collects my current web and DevOps work, a résumé draft, and profile links. Unfinished work is labeled.</p>
+      </header>
+
+      <div class="wrap card-grid" data-reveal>
+        <article class="card">
+          <div class="card-head">
+            <h3>Study Session Tracker</h3>
+            <span class="badge progress">In progress</span>
+          </div>
+          <p class="card-meta">Python · Django · SQLite · Playwright · GitHub Actions</p>
+          <dl class="meta-dl">
+            <div>
+              <dt>What it is</dt>
+              <dd>A Django web app where a signed-in user logs study sessions (subject, minutes, optional focus rating) and views a private dashboard of weekly totals.</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Solo. Chose the stack, wrote five user stories, and planned five checks including user-isolation verification.</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Plan and research notes are published; all five checks are planned and implementation is next.</dd>
+            </div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener">Research Notes ↗</a>
+            <a class="btn" href="https://github.com/swm26/IS218-study-tracker" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>DevOps Class Project</h3>
+            <span class="badge draft">Draft</span>
+          </div>
+          <p class="card-meta">PHP · MySQL · Backend Auth &amp; Search</p>
+          <dl class="meta-dl">
+            <div>
+              <dt>What it is</dt>
+              <dd>A full-stack collaborative web application built for DevOps coursework.</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Built and maintained the backend authentication system and media search using PHP and MySQL.</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Case study write-up and repository link are being finalized for the Projects page.</dd>
+            </div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="projects.html">All Projects →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Forest -> Terminal digits transition -->
+    <div class="band" data-band="digits" aria-hidden="true"><canvas></canvas></div>
+
+    <!-- ═════════ 02 · STACK & RÉSUMÉ (Amber Terminal World) ═════════ -->
+    <section class="world-numbers" id="experience" aria-labelledby="exp-title" data-sky="#140b08 #1d110c" data-glow="255 196 120 .12 50 15 70 50">
+      <header class="sec-head" data-reveal>
+        <p class="sec-kicker">02 · Background &amp; Tooling</p>
+        <h2 id="exp-title" class="sec-title" data-drift="x -2.5">Stack &amp; <em>Résumé</em></h2>
+        <p class="sec-sub">Information Technology student at NJIT building web apps with PHP and maintaining JS. Looking for a summer internship in DevOps.</p>
+      </header>
+
+      <div class="wrap split-grid" data-reveal>
+        <div class="card">
+          <div class="card-head">
+            <h3>Education &amp; Experience</h3>
+            <span class="badge draft">Draft</span>
+          </div>
+          <p class="card-meta">New Jersey Institute of Technology · B.S. in Information Technology (Expected May 2027)</p>
+          <ul class="exp-list">
+            <li>
+              <span class="exp-role">IT Intern</span>
+              <span class="exp-place">Saint Joseph's Regional HS</span>
+            </li>
+            <li>
+              <span class="exp-role">Live Events Manager</span>
+              <span class="exp-place">NJIT WJTB Radio</span>
+            </li>
+            <li>
+              <span class="exp-role">Relevant Courses</span>
+              <span class="exp-place">IS218 · IT342 · IT490</span>
+            </li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="resume.html">Open Résumé Draft →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Technical Stack</h3>
+          </div>
+          <p class="card-meta">Boonton, NJ · shawnmurray1048470@gmail.com</p>
+          <ul class="skill-cloud">
+            <li>PHP</li>
+            <li>Java</li>
+            <li>Python</li>
+            <li>MySQL</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Git / GitHub</li>
+            <li>Bash</li>
+            <li>Docker</li>
+            <li>AWS</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn" href="mailto:shawnmurray1048470@gmail.com">Email Shawn</a>
+            <a class="btn" href="profiles.html">Profiles →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 03 · BUILD LOG & PROFILES (Dawn / Night Sky World) ═════════ -->
+    <section class="world-dawn" id="status" aria-labelledby="status-title" data-sky="#070e19 #192a35" data-glow="242 196 155 .10 50 18 75 45">
+      <canvas class="dawn-sky" aria-hidden="true"></canvas>
+
+      <header class="sec-head" data-reveal>
+        <p class="sec-kicker">03 · Build Log</p>
+        <h2 id="status-title" class="sec-title" data-drift="x -2.5">What Is <em>Finished</em></h2>
+        <p class="sec-sub">A transparent checklist of what is live today and what is still in draft across the portfolio.</p>
+      </header>
+
+      <div class="wrap" data-reveal>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Status</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Study session tracker research notes</td>
+                <td><span class="badge progress">In progress</span> Plan written; checks planned</td>
+                <td><a href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener">Study Tracker ↗</a></td>
+              </tr>
+              <tr>
+                <td>Creative case study</td>
+                <td><span class="badge draft">Draft</span></td>
+                <td><a href="projects.html">Projects →</a></td>
+              </tr>
+              <tr>
+                <td>Group case study (DevOps Class Project)</td>
+                <td><span class="badge draft">Draft</span></td>
+                <td><a href="projects.html">Projects →</a></td>
+              </tr>
+              <tr>
+                <td>Résumé</td>
+                <td><span class="badge draft">Draft</span></td>
+                <td><a href="resume.html">Résumé →</a></td>
+              </tr>
+              <tr>
+                <td>GitHub &amp; LinkedIn profiles</td>
+                <td><span class="badge progress">In progress</span></td>
+                <td><a href="profiles.html">Profiles →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Shawn Murray</p>
+    <p class="foot-links">
+      <a href="https://github.com/swm26" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shawn-murray-280a5b278/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:shawnmurray1048470@gmail.com">Email</a>
+    </p>
+    <p class="foot-note">IS218 · Fall 2026 · NJIT · Last updated 12/10/2026 · Items marked Draft or In progress are not finished.</p>
+  </footer>
 </body>
 
 </html>

@@ -2,54 +2,126 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Projects | Shawn Murray</title>
-    <meta name="description" content="Creative and group case studies and project repositories.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="career.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Shawn Murray</title>
+  <meta name="description" content="Creative and group case studies and project repositories for Shawn Murray.">
+  <meta name="theme-color" content="#1a1c2b">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},700)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 
 <body>
-    <nav aria-label="Career pages">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="resume.html">Résumé</a>
-        <a href="profiles.html">Profiles</a>
-        <a href="https://swm26.github.io/IS218-study-tracker/">Study tracker research</a>
+  <a class="skip" href="#main">Skip to projects</a>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar-name" href="index.html">Shawn Murray</a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="resume.html">Résumé</a>
+      <a href="profiles.html">Profiles</a>
+      <a href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener">Study Tracker ↗</a>
     </nav>
-    <header>
-        <h1>Projects</h1>
-        <p class="lede">Each project lists my role, what I learned, and its status. Replace each highlighted placeholder
-            with real details.</p>
-    </header>
-    <main>
+  </header>
 
-        <h2 id="tracker">Study session tracker</h2>
-        <div class="project">
-            <h3>Study session tracker <span class="badge progress">In progress</span></h3>
-            <dl>
-                <dt>What it is</dt>
-                <dd>A Django web app where a signed-in user logs study sessions (subject, minutes, optional focus
-                    rating) and sees a private dashboard of weekly totals.</dd>
-                <dt>My role</dt>
-                <dd>Solo. I chose the stack, wrote five user stories, and planned the checks.</dd>
-                <dt>Status</dt>
-                <dd>The plan and research notes are written. All five checks are still marked planned, and nothing is
-                    built yet.</dd>
-                <dt>Read more</dt>
-                <dd><a href="https://swm26.github.io/IS218-study-tracker/">Research notes</a></dd>
-                <dt>Repository</dt>
-                <dd><a href="https://github.com/swm26/IS218-study-tracker">IS218-study-tracker</a></dd>
-            </dl>
-        </div>
+  <main id="main">
+    <section class="hero sub-hero" aria-labelledby="projects-page-title">
+      <span class="sun" aria-hidden="true"></span>
+      <div class="cloud-field" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="forest forest-mtn" data-tone="mtn" data-trees="9" data-seed="5" aria-hidden="true"></svg>
+      <svg class="forest forest-far" data-tone="far" data-trees="30" data-seed="3" aria-hidden="true"></svg>
+      <svg class="forest forest-near" data-tone="near" data-trees="15" data-seed="11" aria-hidden="true"></svg>
+      <canvas class="flies" data-flies="16 .35 .95" aria-hidden="true"></canvas>
 
-    </main>
-    <footer>
-        <p>Shawn Murray, IS218 Fall 2026, NJIT. Last updated 12/3/2026. Items marked <span
-                class="badge draft">Draft</span> or <span class="badge progress">In progress</span> are not finished.
-        </p>
-    </footer>
+      <div class="hero-inner wrap" style="width:100%">
+        <p class="sec-kicker">01 · Case Studies &amp; Repositories</p>
+        <h1 id="projects-page-title" class="sec-title">Project <em>Work</em></h1>
+        <p class="sec-sub">Each project lists my role, what I built, its current status, and links to the code and notes.</p>
+      </div>
+    </section>
+
+    <section class="world-forest" data-sky="#141d19 #0f1813" data-glow="228 237 162 .12 70 15 66 52">
+      <div class="wrap card-grid" data-reveal>
+        <article class="card" id="tracker">
+          <div class="card-head">
+            <h3>Study Session Tracker</h3>
+            <span class="badge progress">In progress</span>
+          </div>
+          <p class="card-meta">Python · Django · SQLite · Playwright · GitHub Actions</p>
+          <dl class="meta-dl">
+            <div>
+              <dt>What it is</dt>
+              <dd>A Django web app where a signed-in user logs study sessions (subject, minutes, optional focus rating) and sees a private dashboard of weekly totals.</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Solo. I chose the stack, wrote five user stories, and planned the checks.</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>The plan and research notes are written. All five checks are still marked planned, and nothing is built yet.</dd>
+            </div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener">Research Notes ↗</a>
+            <a class="btn" href="https://github.com/swm26/IS218-study-tracker" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="card" id="devops">
+          <div class="card-head">
+            <h3>DevOps Class Project</h3>
+            <span class="badge draft">Draft</span>
+          </div>
+          <p class="card-meta">PHP · MySQL · Authentication &amp; Search</p>
+          <dl class="meta-dl">
+            <div>
+              <dt>What it is</dt>
+              <dd>A team web application built for DevOps coursework with user authentication and media search.</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Built and maintained the backend authentication system and media search using PHP and MySQL.</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Case study write-up and public repository link are still being added.</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="card card-draft" id="creative">
+          <div class="card-head">
+            <h3>Creative Case Study</h3>
+            <span class="badge draft">Draft</span>
+          </div>
+          <p class="card-meta">Upcoming entry</p>
+          <dl class="meta-dl">
+            <div>
+              <dt>Status</dt>
+              <dd>Section reserved for the creative case study summary, role breakdown, and repository link.</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Shawn Murray</p>
+    <p class="foot-links">
+      <a href="https://github.com/swm26" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shawn-murray-280a5b278/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:shawnmurray1048470@gmail.com">Email</a>
+    </p>
+    <p class="foot-note">IS218 · Fall 2026 · NJIT · Last updated 12/10/2026 · Items marked Draft or In progress are not finished.</p>
+  </footer>
 </body>
 
 </html>

@@ -2,46 +2,90 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Profiles | Shawn Murray</title>
-    <meta name="description" content="GitHub and LinkedIn profiles for Shawn Murray.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="career.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profiles | Shawn Murray</title>
+  <meta name="description" content="GitHub and LinkedIn profiles for Shawn Murray.">
+  <meta name="theme-color" content="#1a1c2b">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},700)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 
 <body>
-    <nav aria-label="Career pages">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="resume.html">Résumé</a>
-        <a href="profiles.html">Profiles</a>
-        <a href="https://swm26.github.io/IS218-study-tracker/">Study tracker research</a>
-    </nav>
-    <header>
-        <h1>Profiles</h1>
-        <p class="lede">Where to see my work and connect with me.</p>
-    </header>
-    <main>
-        <h2 id="links">Links</h2>
-        <ul>
-            <li><a href="https://github.com/swm26">GitHub: swm26</a> <span class="badge progress">In progress</span>
-                Public repositories are still being added.</li>
-            <li><a href="https://www.linkedin.com/in/shawn-murray-280a5b278/">LinkedIn</a> </li>
-        </ul>
+  <a class="skip" href="#main">Skip to profiles</a>
+  <div class="sky" aria-hidden="true"></div>
 
-        <h2 id="before">Before you share these</h2>
-        <ul>
-            <li>Pin your best repositories on GitHub and add a one-line description to each.</li>
-            <li>Give each repository a README that says what it is and how to run it.</li>
-            <li>Use the same name and photo on GitHub and LinkedIn.</li>
-        </ul>
-    </main>
-    <footer>
-        <p>Shawn Murray, IS218 Fall 2026, NJIT. Last updated 12/3/2026. Items marked <span
-                class="badge draft">Draft</span> or <span class="badge progress">In progress</span> are not finished.
-        </p>
-    </footer>
+  <header class="bar">
+    <a class="bar-name" href="index.html">Shawn Murray</a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="resume.html">Résumé</a>
+      <a href="profiles.html" aria-current="page">Profiles</a>
+      <a href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener">Study Tracker ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero sub-hero" aria-labelledby="profiles-title">
+      <span class="sun" aria-hidden="true"></span>
+      <div class="cloud-field" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="forest forest-mtn" data-tone="mtn" data-trees="9" data-seed="5" aria-hidden="true"></svg>
+      <svg class="forest forest-far" data-tone="far" data-trees="30" data-seed="3" aria-hidden="true"></svg>
+      <svg class="forest forest-near" data-tone="near" data-trees="15" data-seed="11" aria-hidden="true"></svg>
+      <canvas class="flies" data-flies="16 .35 .95" aria-hidden="true"></canvas>
+
+      <div class="hero-inner wrap" style="width:100%">
+        <p class="sec-kicker">03 · Links &amp; Contact</p>
+        <h1 id="profiles-title" class="sec-title">Online <em>Profiles</em></h1>
+        <p class="sec-sub">Where to see my repositories, coursework, and connect with me.</p>
+      </div>
+    </section>
+
+    <section class="world-dawn" data-sky="#070e19 #192a35" data-glow="242 196 155 .10 50 18 75 45">
+      <canvas class="dawn-sky" aria-hidden="true"></canvas>
+
+      <div class="wrap card-grid" data-reveal>
+        <article class="card" id="links">
+          <div class="card-head">
+            <h3>GitHub</h3>
+            <span class="badge progress">In progress</span>
+          </div>
+          <p class="card-meta">@swm26</p>
+          <p>Public repositories and coursework projects are actively being added and documented.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/swm26" target="_blank" rel="noopener">Open GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>LinkedIn</h3>
+            <span class="badge done">Active</span>
+          </div>
+          <p class="card-meta">Shawn Murray · NJIT Information Technology</p>
+          <p>Education, experience, and internship availability for DevOps and web engineering.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/shawn-murray-280a5b278/" target="_blank" rel="noopener">Open LinkedIn ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Shawn Murray</p>
+    <p class="foot-links">
+      <a href="https://github.com/swm26" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shawn-murray-280a5b278/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:shawnmurray1048470@gmail.com">Email</a>
+    </p>
+    <p class="foot-note">IS218 · Fall 2026 · NJIT · Last updated 12/10/2026 · Items marked Draft or In progress are not finished.</p>
+  </footer>
 </body>
 
 </html>
