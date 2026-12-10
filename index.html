@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shawn Murray — Portfolio</title>
   <meta name="description" content="Shawn Murray — Information Technology student at NJIT building web apps, backend systems, and DevOps workflows.">
-  <meta name="theme-color" content="#1a1c2b">
+  <meta name="theme-color" content="#1a100c">
   <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},700)</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,43 +31,67 @@
   </header>
 
   <main id="top">
-    <!-- ═════════ HERO: DUSK OVER THE RIDGE ═════════ -->
+    <!-- ═════════ HERO: LATE-NIGHT JAZZ CAFÉ ═════════ -->
     <section class="hero" aria-labelledby="hero-title">
-      <span class="sun" aria-hidden="true"></span>
-      <div class="cloud-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <svg class="forest forest-mtn" data-tone="mtn" data-trees="9" data-seed="5" aria-hidden="true"></svg>
-      <svg class="forest forest-far" data-tone="far" data-trees="34" data-seed="3" aria-hidden="true"></svg>
+      <div class="lamps" aria-hidden="true">
+        <span class="lamp lamp-1"></span>
+        <span class="lamp lamp-2"></span>
+        <span class="lamp lamp-3"></span>
+      </div>
 
-      <div class="fox-run" aria-hidden="true">
-        <svg class="fox-bank" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="trail-ground" fill="#24332d"/></svg>
-        <svg class="fox" viewBox="0 0 64 34" aria-hidden="true">
-          <g fill="#3a2317">
-            <rect class="leg" x="17.5" y="20" width="3" height="14"/>
-            <rect class="leg b" x="22" y="21" width="3" height="13"/>
-            <rect class="leg b" x="38.5" y="21" width="2.8" height="13"/>
-            <rect class="leg" x="43" y="21" width="2.8" height="13"/>
+      <!-- Arched café window looking onto a rainy evening -->
+      <svg class="cafe-window" viewBox="0 0 520 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="win-glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2c1b22" stop-opacity=".65"/>
+            <stop offset=".55" stop-color="#3a221b" stop-opacity=".42"/>
+            <stop offset="1" stop-color="#18100d" stop-opacity=".1"/>
+          </linearGradient>
+          <clipPath id="arch-clip">
+            <path d="M50 620V250C50 118 144 34 260 34s210 84 210 216v370Z"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#arch-clip)">
+          <rect x="50" y="34" width="420" height="586" fill="url(#win-glow)"/>
+          <!-- Distant warm streetlamp bokeh outside the glass -->
+          <circle cx="170" cy="330" r="36" fill="#e8b86d" opacity=".11"/>
+          <circle cx="340" cy="270" r="24" fill="#f4a261" opacity=".12"/>
+          <circle cx="285" cy="390" r="44" fill="#e8b86d" opacity=".08"/>
+          <circle cx="130" cy="430" r="20" fill="#d8c3a5" opacity=".09"/>
+          <!-- Window mullions -->
+          <path d="M260 34v586M50 250h420M50 415h420" stroke="#140c09" stroke-width="8" opacity=".75"/>
+        </g>
+        <path d="M50 620V250C50 118 144 34 260 34s210 84 210 216v370" fill="none" stroke="#281812" stroke-width="10"/>
+      </svg>
+
+      <canvas class="cafe-rain" aria-hidden="true"></canvas>
+      <canvas class="motes" data-motes="26 .12 .88" aria-hidden="true"></canvas>
+
+      <!-- Café counter silhouette with spinning vinyl & steaming espresso cup -->
+      <div class="cafe-counter" aria-hidden="true">
+        <svg class="cafe-counter-svg" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice">
+          <rect x="0" y="96" width="1200" height="44" fill="#120b09"/>
+          <line x1="0" y1="96" x2="1200" y2="96" stroke="#e8b86d" stroke-opacity=".2" stroke-width="1.5"/>
+          <!-- Turntable on left -->
+          <g transform="translate(110 68)" opacity=".75">
+            <rect x="0" y="16" width="84" height="12" rx="2" fill="#21140f"/>
+            <ellipse class="vinyl-spin" cx="38" cy="14" rx="28" ry="6" fill="#0d0807" stroke="#e8b86d" stroke-opacity=".35" stroke-width="1"/>
+            <circle cx="38" cy="14" r="3" fill="#e8b86d" opacity=".6"/>
+            <path d="M72 16L68 6 52 12" fill="none" stroke="#d8c3a5" stroke-width="1.5" stroke-linecap="round"/>
           </g>
-          <g class="fox-body">
-            <g class="fox-tail">
-              <polygon points="16,17 6,12 1,15 2,20 8,23 17,22" fill="#94502b"/>
-              <polygon points="1,15 4.5,13.4 5.5,18.6 2,20" fill="#d9cbb2"/>
+          <!-- Steaming espresso cup near right -->
+          <g transform="translate(960 66)" opacity=".8">
+            <g class="steam">
+              <path d="M12 -4c-4-7 4-12 0-19"/>
+              <path d="M20 -2c4-7-4-13 0-20"/>
+              <path d="M28 -5c-3-6 3-11 0-17"/>
             </g>
-            <polygon points="15,16 24,13 40,13 46,17 44,23 36,25 22,25 15,22" fill="#a65c2e"/>
-            <polygon points="15,20.5 45,20 44,23 36,25 22,25 15,22" fill="#7f431f"/>
-            <polygon points="44,18 48,19 46.5,23 43,22" fill="#e1d4bd"/>
-            <g class="fox-head">
-              <polygon points="40,13 46,9 47.5,2 50.5,8.5 55,11 62,14 56,17 48,19 44,18" fill="#b0652f"/>
-              <polygon points="46,9 47.5,2 49,8" fill="#5b3019"/>
-              <polygon points="55,14.2 62,14 56,17 51,16.6" fill="#e1d4bd"/>
-              <circle cx="53" cy="12" r=".9" fill="#140b06"/>
-              <circle cx="61.6" cy="14" r=".9" fill="#140b06"/>
-            </g>
+            <path d="M6 8h28v13c0 6-6 9-14 9s-14-3-14-9Z" fill="#2b1a14"/>
+            <path d="M34 11h5a4 4 0 0 1 0 8h-5" fill="none" stroke="#2b1a14" stroke-width="2.5"/>
+            <ellipse cx="20" cy="30" rx="20" ry="3" fill="#3a2319"/>
           </g>
         </svg>
       </div>
-
-      <svg class="forest forest-near" data-tone="near" data-trees="15" data-seed="11" aria-hidden="true"></svg>
-      <canvas class="flies" data-flies="26 .42 .97" aria-hidden="true"></canvas>
 
       <div class="hero-inner">
         <div class="hero-top">
@@ -92,47 +116,34 @@
       </div>
 
       <nav class="index" id="work" aria-label="Portfolio index">
-        <a href="#projects"><span>Projects<small>Selected work</small></span></a>
-        <a href="#experience"><span>Résumé<small>Stack &amp; draft</small></span></a>
-        <a href="#status"><span>Status<small>Build log</small></span></a>
+        <a href="#projects"><span>Projects<small>Side A · Selected work</small></span></a>
+        <a href="#experience"><span>Résumé<small>Liner notes &amp; stack</small></span></a>
+        <a href="#status"><span>Status<small>Setlist &amp; build log</small></span></a>
         <a href="profiles.html"><span>Profiles<small>GitHub &amp; LinkedIn</small></span></a>
         <a href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener"><span>Study Tracker<small>Research notes ↗</small></span></a>
-        <svg class="cricket" viewBox="0 0 20 12" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M7 8 3.5 2.5 2 12"/><path d="M10.5 9.6 9.4 12M13 9.4 14.2 12M15.6 6.4Q18.4 1.6 20 2.6"/></g><ellipse cx="9" cy="8" rx="4.6" ry="2.1" fill="currentColor"/><circle cx="14.2" cy="7.3" r="1.8" fill="currentColor"/></svg>
+        <svg class="jazz-note" viewBox="0 0 18 22" aria-hidden="true">
+          <path fill="currentColor" d="M7 18a3.2 2.4 -18 1 1 0-4.8 3.2 2.4 -18 0 1 0 4.8ZM9.6 15.5V3.5l7-2.2v3l-5 1.6v9.6Z"/>
+        </svg>
       </nav>
     </section>
 
-    <!-- Ravine transition into World 01 -->
-    <div class="ridge-approach" aria-hidden="true">
-      <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="ravine-light" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox" gradientTransform="rotate(-12 .5 .5)"><stop stop-color="#7a7976"/><stop offset=".42" stop-color="#8e8778"/><stop offset="1" stop-color="#394739"/></linearGradient>
-          <linearGradient id="ravine-mist" x2="0" y2="1"><stop stop-color="#b8b69e" stop-opacity=".42"/><stop offset="1" stop-color="#a1b5a3" stop-opacity="0"/></linearGradient>
-          <path id="approach-pine" d="M0 0l-9 23 5-2-11 23 7-2-14 24 18-4v9h6v-9l18 4-13-24 7 2-11-23 5 2z"/>
-        </defs>
-        <rect width="1200" height="340" fill="url(#ravine-light)"/>
-        <g class="approach-peaks">
-          <path d="M0 158L120 128 201 145 315 94 378 121 448 100 548 142 659 93 727 113 841 50 941 103 1015 78 1200 116V340H0Z" fill="#636d68"/>
-          <path d="M0 185l204-51 94 27 147-30 122 44 116-16 158-109-60 105 99-31 106 35 124-37 90 37v181H0z" fill="#52635b"/>
-          <path d="M0 197q185-43 360-18t350-3q250-46 490-18v62q-249-44-472-3t-386-1Q170 183 0 214z" fill="url(#ravine-mist)"/>
-        </g>
-        <g class="approach-ravine">
-          <path d="M0 71l105 35 82 48 92 12 88 39 85 7 121 44 94 22 109 62H0Z" fill="#384d42"/>
-          <path d="M1200 92l-174 28-117 60-91 14-93 47-80 25-48 38-81 36h684Z" fill="#304438"/>
-          <g fill="#304438"><use href="#approach-pine" transform="translate(157 102) scale(.67)"/><use href="#approach-pine" transform="translate(251 140) scale(.49)"/><use href="#approach-pine" transform="translate(356 181) scale(.3)"/><use href="#approach-pine" transform="translate(407 188) scale(.32)"/><use href="#approach-pine" transform="translate(797 179) scale(.48)"/><use href="#approach-pine" transform="translate(845 158) scale(.59)"/><use href="#approach-pine" transform="translate(1032 80) scale(.75)"/></g>
-        </g>
-        <g class="approach-fringe" fill="#18271e"><path d="M0 186l159 32 120 25 92 43 138 30 51 24H0zm1200-60-95 47-95 32-109 70-101 40-40 25h440z"/><use href="#approach-pine" transform="translate(128 97) scale(2.1)"/><use href="#approach-pine" transform="translate(210 168) scale(1.2)"/><use href="#approach-pine" transform="translate(1001 143) scale(1.4)"/><use href="#approach-pine" transform="translate(1116 59) scale(2)"/></g>
+    <!-- Warm acoustic groove divider -->
+    <div class="cafe-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0 60Q150 25 300 60T600 60T900 60T1200 60" fill="none" stroke="#e8b86d" stroke-opacity=".22" stroke-width="1.2"/>
+        <path d="M0 72Q180 42 360 72T720 72T1080 72T1200 72" fill="none" stroke="#f4a261" stroke-opacity=".14" stroke-width="1"/>
+        <path d="M0 84Q200 58 400 84T800 84T1200 84" fill="none" stroke="#f4ead9" stroke-opacity=".08" stroke-width="1"/>
       </svg>
     </div>
 
-    <!-- ═════════ 01 · SELECTED WORK (Forest World) ═════════ -->
-    <section class="world-forest" id="projects" aria-labelledby="projects-title" data-sky="#141d19 #0f1813" data-glow="228 237 162 .12 70 10 66 52">
-      <svg class="forest forest-floor" data-tone="floor" data-trees="16" data-seed="21" aria-hidden="true"></svg>
-      <canvas class="flies" data-flies="16 .25 .95" aria-hidden="true"></canvas>
+    <!-- ═════════ 01 · THE LISTENING BOOTH (Selected Work) ═════════ -->
+    <section class="world-booth" id="projects" aria-labelledby="projects-title" data-sky="#18100d #120b09" data-glow="232 184 109 .13 72 14 64 52">
+      <canvas class="motes" data-motes="18 .15 .9" aria-hidden="true"></canvas>
 
       <header class="sec-head" data-reveal>
-        <p class="sec-kicker">01 · Case Studies &amp; Builds</p>
+        <p class="sec-kicker">Side A · Case Studies &amp; Builds</p>
         <h2 id="projects-title" class="sec-title" data-drift="x -2.5">Selected <em>Work</em></h2>
-        <p class="sec-sub">Information Technology student at NJIT. This portfolio collects my current web and DevOps work, a résumé draft, and profile links. Unfinished work is labeled.</p>
+        <p class="sec-sub">Information Technology student at NJIT. Grab a seat — this portfolio collects my web and DevOps builds, a résumé draft, and profile links. Unfinished work is labeled.</p>
       </header>
 
       <div class="wrap card-grid" data-reveal>
@@ -189,13 +200,13 @@
       </div>
     </section>
 
-    <!-- Forest -> Terminal digits transition -->
-    <div class="band" data-band="digits" aria-hidden="true"><canvas></canvas></div>
+    <!-- Warm equalizer transition -->
+    <div class="band" data-band="eq" aria-hidden="true"><canvas></canvas></div>
 
-    <!-- ═════════ 02 · STACK & RÉSUMÉ (Amber Terminal World) ═════════ -->
-    <section class="world-numbers" id="experience" aria-labelledby="exp-title" data-sky="#140b08 #1d110c" data-glow="255 196 120 .12 50 15 70 50">
+    <!-- ═════════ 02 · LINER NOTES (Stack & Résumé) ═════════ -->
+    <section class="world-lounge" id="experience" aria-labelledby="exp-title" data-sky="#190d11 #12090c" data-glow="244 162 97 .12 30 22 65 50">
       <header class="sec-head" data-reveal>
-        <p class="sec-kicker">02 · Background &amp; Tooling</p>
+        <p class="sec-kicker">Side B · Liner Notes &amp; Tooling</p>
         <h2 id="exp-title" class="sec-title" data-drift="x -2.5">Stack &amp; <em>Résumé</em></h2>
         <p class="sec-sub">Information Technology student at NJIT building web apps with PHP and maintaining JS. Looking for a summer internship in DevOps.</p>
       </header>
@@ -228,7 +239,7 @@
 
         <div class="card">
           <div class="card-head">
-            <h3>Technical Stack</h3>
+            <h3>House Instruments &amp; Stack</h3>
           </div>
           <p class="card-meta">Boonton, NJ · shawnmurray1048470@gmail.com</p>
           <ul class="skill-cloud">
@@ -251,14 +262,14 @@
       </div>
     </section>
 
-    <!-- ═════════ 03 · BUILD LOG & PROFILES (Dawn / Night Sky World) ═════════ -->
-    <section class="world-dawn" id="status" aria-labelledby="status-title" data-sky="#070e19 #192a35" data-glow="242 196 155 .10 50 18 75 45">
-      <canvas class="dawn-sky" aria-hidden="true"></canvas>
+    <!-- ═════════ 03 · CLOSING SET (Build Log) ═════════ -->
+    <section class="world-stage" id="status" aria-labelledby="status-title" data-sky="#0f0c12 #1a1216" data-glow="232 184 109 .11 50 18 75 45">
+      <canvas class="bokeh-sky" aria-hidden="true"></canvas>
 
       <header class="sec-head" data-reveal>
-        <p class="sec-kicker">03 · Build Log</p>
+        <p class="sec-kicker">Closing Set · Build Log</p>
         <h2 id="status-title" class="sec-title" data-drift="x -2.5">What Is <em>Finished</em></h2>
-        <p class="sec-sub">A transparent checklist of what is live today and what is still in draft across the portfolio.</p>
+        <p class="sec-sub">A transparent setlist of what is live today and what is still in draft across the portfolio.</p>
       </header>
 
       <div class="wrap" data-reveal>

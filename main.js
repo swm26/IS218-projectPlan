@@ -49,12 +49,6 @@ function sprite(size, paint) {
   return c;
 }
 
-const hash = (a, b) => {
-  let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35);
-  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
-  return ((h ^ (h >>> 12)) >>> 0) / 4294967296;
-};
-
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() =>
   document.documentElement.classList.add('go')
 );
@@ -183,167 +177,89 @@ if (links) {
   });
 }
 
-/* ── Low-poly mountains & pine forests ── */
-const PAL = {
-  mtn: { lit: '#3b3c5a', shade: '#2c2d45' },
-  far: { lit: '#2b3c38', shade: '#22312e', ground: '#22312e' },
-  near: { lit: '#1c2a24', shade: '#16211c', ground: '#141d19' },
-  floor: { lit: '#1a2721', shade: '#17221d', ground: '#141d19' },
-};
-const poly = (pts, fill) =>
-  `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${fill}"/>`;
-
-function plant(svg) {
-  const H = 300;
-  const P = PAL[svg.dataset.tone];
-  if (!P) return;
-  const r = rng(+svg.dataset.seed || 7);
-  const box = svg.getBoundingClientRect();
-  const W = P.ground && box.height ? Math.max(1000, Math.round((H * box.width) / box.height)) : 1000;
-  const n = Math.max(4, Math.round(((+svg.dataset.trees || 12) * W) / 1000));
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
-  let out = '';
-  if (!P.ground) {
-    for (let i = 0; i < n; i++) {
-      const x = ((i + r() * 0.7) * W) / Math.max(1, n - 1) - 50;
-      const h = H * (0.42 + r() * 0.5);
-      const w = h * (0.8 + r() * 0.5);
-      const top = [x, H - h];
-      const foot = [x + w * (r() * 0.3 - 0.1), H];
-      out += poly([[x - w, H], top, foot], P.lit) + poly([top, [x + w, H], foot], P.shade);
-    }
-  } else {
-    const trees = Array.from({ length: n }, () => ({ x: r() * (W + 80) - 40, h: H * (0.42 + r() * 0.5) }));
-    const rs = rng((+svg.dataset.seed || 7) + 500);
-    for (const { x, h } of trees) {
-      const base = H - 14;
-      const w = h * 0.5;
-      out += `<g class="tree" style="--sw:${(3.6 + rs() * 3).toFixed(2)}s;--sd:${(-rs() * 7).toFixed(2)}s;--gx:${clamp01(x / W).toFixed(3)}">`;
-      for (let t = 0; t < 3; t++) {
-        const top = base - h + t * h * 0.24;
-        const bot = top + h * 0.42;
-        const hw = w * (0.28 + t * 0.12);
-        const mid = [x, bot - h * 0.05];
-        out += poly([[x, top], [x - hw, bot], mid], P.lit) + poly([[x, top], mid, [x + hw, bot]], P.shade);
-      }
-      out += '</g>';
-    }
-    const g = [[0, H]];
-    for (let x = 0; x < W + 125; x += 125) g.push([Math.min(x, W), H - 18 - r() * 22]);
-    out += poly([...g, [W, H]], P.ground);
-  }
-  svg.innerHTML = out;
-}
-
-const forests = $$('svg.forest');
-forests.forEach(plant);
-
-/* ── Fireflies & gusts ── */
-const hero = $('.hero');
-const forestSec = $('.world-forest');
-const GLOW = sprite(64, (g, s) => {
+/* ── Warm lamp dust motes ── */
+const MOTE_GLOW = sprite(64, (g, s) => {
   const gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-  gr.addColorStop(0, 'rgba(246,252,196,1)');
-  gr.addColorStop(0.2, 'rgba(228,237,162,.5)');
-  gr.addColorStop(1, 'rgba(228,237,162,0)');
+  gr.addColorStop(0, 'rgba(255, 232, 185, 1)');
+  gr.addColorStop(0.25, 'rgba(232, 184, 109, .45)');
+  gr.addColorStop(1, 'rgba(232, 184, 109, 0)');
   g.fillStyle = gr;
   g.fillRect(0, 0, s, s);
 });
 
-const swarms = $$('canvas.flies').map((c, k) => {
-  const [n, y0, y1] = c.dataset.flies.split(' ').map(Number);
-  const r = rng(61 + k * 17);
+const motesList = $$('canvas.motes').map((c, k) => {
+  const [n, y0, y1] = (c.dataset.motes || '24 .15 .9').split(' ').map(Number);
+  const r = rng(107 + k * 23);
   return {
     c,
     box: null,
-    leaves: [],
-    flies: Array.from({ length: n }, () => ({
+    pts: Array.from({ length: n }, () => ({
       x: r(),
       y: y0 + r() * (y1 - y0),
-      ax: 16 + r() * 40,
-      ay: 8 + r() * 24,
-      fx: 0.03 + r() * 0.07,
-      fy: 0.04 + r() * 0.09,
-      ph: r() * 6.3,
-      cyc: 2.2 + r() * 3.8,
-      off: r() * 9,
-      s: 0.65 + r() * 0.7,
+      ax: 10 + r() * 24,
+      ay: 8 + r() * 22,
+      fx: 0.02 + r() * 0.05,
+      fy: 0.025 + r() * 0.05,
+      ph: r() * 6.28,
+      cyc: 3 + r() * 4,
+      off: r() * 10,
+      s: 0.45 + r() * 0.65,
     })),
   };
 });
 
-let gustAt = -99;
-const gustPush = (t, x) => {
-  const u = (t - gustAt - x * 1.3) / 3.4;
-  return u > 0 && u < 1 ? 70 * Math.sin(Math.PI * Math.sqrt(u)) ** 2 : 0;
-};
-
-function drawSwarm(o, t) {
+function drawMotes(o, t) {
   if (!o.box) return;
   const { g, w, h } = o.box;
-  const n = Math.floor(o.flies.length * (w < 700 ? 0.6 : 1));
+  const n = Math.floor(o.pts.length * (w < 700 ? 0.6 : 1));
   g.clearRect(0, 0, w, h);
   for (let i = 0; i < n; i++) {
-    const f = o.flies[i];
-    const q = ((t + f.off) % f.cyc) / f.cyc;
-    const glow = q < 0.34 ? Math.sin((q / 0.34) * Math.PI) : 0;
-    const push = gustPush(t, f.x);
-    const x = f.x * w + f.ax * Math.sin(t * f.fx * 6.283 + f.ph) + push * f.s;
-    const y = f.y * h + f.ay * Math.sin(t * f.fy * 6.283 + f.ph * 1.7) - push * 0.15;
-    const sz = 30 * f.s * (0.55 + 0.45 * glow);
-    g.globalAlpha = 0.1 + 0.85 * glow;
-    g.drawImage(GLOW, x - sz / 2, y - sz / 2, sz, sz);
+    const p = o.pts[i];
+    const pulse = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(((t + p.off) / p.cyc) * 6.283));
+    const x = p.x * w + p.ax * Math.sin(t * p.fx * 6.283 + p.ph);
+    const y = p.y * h + p.ay * Math.cos(t * p.fy * 6.283 + p.ph * 1.3);
+    const sz = 20 * p.s * (0.65 + 0.35 * pulse);
+    g.globalAlpha = 0.14 + 0.45 * pulse;
+    g.drawImage(MOTE_GLOW, x - sz / 2, y - sz / 2, sz, sz);
   }
-  g.fillStyle = '#5b6d42';
-  o.leaves = o.leaves.filter(l => {
-    const a = t - l.t0;
-    if (a < 0) return true;
-    const x = l.x + l.vx * a;
-    const y = l.y * h + l.vy * a + 14 * Math.sin(a * 5 + l.ph);
-    if (x > w + 30) return false;
-    g.globalAlpha = 0.8;
-    g.save();
-    g.translate(x, y);
-    g.rotate(l.ph + a * l.spin);
-    g.beginPath();
-    g.moveTo(-5, 0);
-    g.lineTo(0, -2);
-    g.lineTo(5, 0);
-    g.lineTo(0, 2);
-    g.fill();
-    g.restore();
-    return true;
-  });
   g.globalAlpha = 1;
 }
 
-function gust() {
-  gustAt = performance.now() / 1000;
-  for (const el of [hero, forestSec]) {
-    if (!el) continue;
-    el.classList.remove('gust');
-    void el.offsetWidth;
-    el.classList.add('gust');
+/* ── Rainy evening streaks on the café window ── */
+const rainCanvases = $$('canvas.cafe-rain').map((c, k) => {
+  const r = rng(311 + k * 19);
+  return {
+    c,
+    box: null,
+    drops: Array.from({ length: 42 }, () => ({
+      x: 0.35 + r() * 0.63,
+      y: r(),
+      len: 14 + r() * 28,
+      spd: 0.22 + r() * 0.28,
+      a: 0.08 + r() * 0.16,
+    })),
+  };
+});
+
+function drawRain(o, t) {
+  if (!o.box) return;
+  const { g, w, h } = o.box;
+  g.clearRect(0, 0, w, h);
+  g.lineWidth = 1;
+  g.lineCap = 'round';
+  for (const d of o.drops) {
+    const y = ((d.y + t * d.spd) % 1.15) * h - 30;
+    const x = d.x * w - (y / h) * 18;
+    g.strokeStyle = `rgba(244, 214, 174, ${d.a.toFixed(2)})`;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x - 2.5, y + d.len);
+    g.stroke();
   }
-  for (const o of swarms) {
-    for (let i = 0; i < 8; i++) {
-      const r = Math.random;
-      o.leaves.push({
-        t0: gustAt + r() * 1.2,
-        x: -20 - r() * 60,
-        y: 0.25 + r() * 0.6,
-        vx: 280 + r() * 300,
-        vy: -18 + r() * 36,
-        ph: r() * 6,
-        spin: 3 + r() * 6,
-      });
-    }
-  }
-  setTimeout(gust, 12000 + Math.random() * 14000);
 }
 
-/* ── Fox & Cricket in Hero ── */
+/* ── Drifting jazz note along the index bar ── */
+const hero = $('.hero');
 let heroOn = true;
 if (hero) {
   new IntersectionObserver(([e]) => {
@@ -351,107 +267,45 @@ if (hero) {
   }).observe(hero);
 }
 
-const fox = $('.fox');
-const trailGround = $('#trail-ground');
-const trail = [
-  [0, 60],
-  [12, 46],
-  [24, 51],
-  [39, 33],
-  [52, 43],
-  [63, 37],
-  [78, 54],
-  [90, 42],
-  [100, 48],
-];
-if (trailGround) {
-  trailGround.setAttribute('d', 'M' + trail.map(([x, y]) => x + ',' + y).join('L') + 'V100H0Z');
-}
-function trailHeight(x) {
-  const i = trail.findIndex(point => point[0] >= x);
-  if (i <= 0) return i === 0 ? trail[0][1] : trail[trail.length - 1][1];
-  const [x0, y0] = trail[i - 1];
-  const [x1, y1] = trail[i];
-  return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
-}
-async function foxTrip() {
-  if (!fox || !hero) return;
-  const dir = Math.random() < 0.5 ? 1 : -1;
-  const from = dir > 0 ? -8 : 108;
-  const to = 100 - from;
-  const stop = 20 + Math.random() * 60;
-  const speed = Math.max(8, 8000 / Math.max(320, hero.clientWidth));
-  const go = (a, b, v, ease) => {
-    const corners = trail.map(([x]) => x).filter(x => x > Math.min(a, b) && x < Math.max(a, b));
-    if (a > b) corners.reverse();
-    const frames = [a, ...corners, b].map(x => ({
-      left: x + '%',
-      bottom: 100 - trailHeight(x) + '%',
-      offset: (x - a) / (b - a),
-    }));
-    return fox.animate(frames, { duration: (Math.abs(b - a) / v) * 1000, easing: ease, fill: 'forwards' });
-  };
-  fox.style.scale = dir > 0 ? '' : '-1 1';
-  fox.classList.add('out', 'run');
-  const trot = go(from, stop, speed, 'cubic-bezier(.3,.2,.6,1)');
-  await trot.finished;
-  fox.classList.replace('run', 'look');
-  await wait(1100 + Math.random() * 1400);
-  fox.classList.replace('look', 'dash');
-  const bolt = go(stop, to, speed * 3.6, 'cubic-bezier(.6,0,.9,.5)');
-  await bolt.finished;
-  fox.classList.remove('out', 'dash');
-  trot.cancel();
-  bolt.cancel();
-}
-async function foxLoop() {
-  await wait(4500);
-  for (;;) {
-    while (!heroOn || document.hidden) await wait(2500);
-    await foxTrip();
-    await wait(20000 + Math.random() * 22000);
-  }
-}
-
-const cricket = $('.cricket');
+const jazzNote = $('.jazz-note');
 const indexNav = $('.index');
-async function cricketLoop() {
-  if (!cricket || !indexNav) return;
-  await wait(3200);
-  let x = indexNav.clientWidth * (0.15 + Math.random() * 0.3);
+async function noteLoop() {
+  if (!jazzNote || !indexNav) return;
+  await wait(2400);
+  let x = indexNav.clientWidth * 0.18;
   let dir = 1;
-  cricket.style.translate = `${x}px 0`;
-  cricket.classList.add('out');
+  jazzNote.style.translate = `${x}px 0`;
+  jazzNote.classList.add('out');
   for (;;) {
-    await wait(1400 + Math.random() * 4200);
+    await wait(2200 + Math.random() * 3600);
     if (!heroOn || document.hidden) continue;
     const W = indexNav.clientWidth;
-    if (W < 60) continue;
-    const step = () => x + dir * (26 + Math.random() * 64);
-    if (Math.random() < 0.18) dir = -dir;
-    let x1 = step();
-    if (x1 < 8 || x1 > W - 26) {
+    if (W < 80) continue;
+    if (Math.random() < 0.22) dir = -dir;
+    let x1 = x + dir * (36 + Math.random() * 72);
+    if (x1 < 12 || x1 > W - 28) {
       dir = -dir;
-      x1 = step();
+      x1 = x + dir * 48;
     }
-    const up = 12 + Math.random() * 16;
-    const ms = 380 + Math.random() * 120;
-    cricket.style.scale = dir > 0 ? '' : '-1 1';
-    cricket.style.translate = `${x1}px 0`;
-    cricket.animate([{ translate: `${x}px 0` }, { translate: `${x1}px 0` }], { duration: ms });
-    await cricket.animate(
+    const ms = 1100 + Math.random() * 450;
+    jazzNote.style.translate = `${x1}px 0`;
+    jazzNote.animate([{ translate: `${x}px 0` }, { translate: `${x1}px 0` }], {
+      duration: ms,
+      easing: 'cubic-bezier(.35, 0, .25, 1)',
+    });
+    await jazzNote.animate(
       [
-        { transform: 'none', easing: 'cubic-bezier(.2,.7,.4,1)' },
-        { transform: `translateY(${-up}px)`, easing: 'cubic-bezier(.6,0,.8,.3)' },
-        { transform: 'none' },
+        { transform: 'translateY(0) rotate(-4deg)' },
+        { transform: 'translateY(-10px) rotate(6deg)' },
+        { transform: 'translateY(0) rotate(-4deg)' },
       ],
-      { duration: ms }
+      { duration: ms, easing: 'ease-in-out' }
     ).finished;
     x = x1;
   }
 }
 
-/* ── Scroll-driven Sky Interpolation ── */
+/* ── Scroll-driven Room Atmosphere Interpolation ── */
 const sky = $('.sky');
 const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
 let skyKeys = [];
@@ -539,103 +393,102 @@ function updateDrift() {
   }
 }
 
-/* ── Ridge approach parallax ── */
-const ridge = $('.ridge-approach');
-function updateRidge() {
-  if (!ridge || reduce) return;
-  const r = ridge.getBoundingClientRect();
-  const p = clamp01((innerHeight - r.top) / (innerHeight + r.height));
-  ridge.style.setProperty('--approach', p.toFixed(3));
-}
-
-/* ── Digits transition band between forest and amber terminal world ── */
-const digitBand = $('.band[data-band="digits"] canvas');
-let bandState = null;
-function sizeDigitBand() {
-  if (!digitBand) return;
-  const box = fit(digitBand, 2);
-  const cell = 20;
-  const cols = Math.ceil(box.w / cell);
-  const rows = Math.ceil(box.h / cell);
-  const r = rng(913);
-  bandState = {
+/* ── Warm Acoustic Equalizer Transition Band ── */
+const eqBand = $('.band[data-band="eq"] canvas');
+let eqState = null;
+function sizeEqBand() {
+  if (!eqBand) return;
+  const box = fit(eqBand, 2);
+  const step = 18;
+  const bars = Math.max(12, Math.floor(box.w / step));
+  const r = rng(701);
+  eqState = {
     ...box,
-    cell,
-    cols,
-    rows,
-    thr: Float32Array.from({ length: cols * rows }, r),
-    val: Uint8Array.from({ length: cols * rows }, () => (r() * 10) | 0),
+    step,
+    bars,
+    ph: Float32Array.from({ length: bars }, () => r() * 6.28),
+    sp: Float32Array.from({ length: bars }, () => 0.8 + r() * 1.4),
   };
 }
-function drawDigitBand(t) {
-  if (!bandState) return;
-  const { g, w, h, cell, cols, rows, thr, val } = bandState;
+function drawEqBand(t) {
+  if (!eqState) return;
+  const { g, w, h, step, bars, ph, sp } = eqState;
   g.clearRect(0, 0, w, h);
-  g.font = '600 13px "JetBrains Mono", monospace';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  for (let y = 0; y < rows; y++) {
-    const v = y / Math.max(1, rows - 1);
-    const bell = Math.sin(v * Math.PI);
-    for (let x = 0; x < cols; x++) {
-      const idx = y * cols + x;
-      const flicker = hash((x * 13 + ((t * 2) | 0)) | 0, y * 29);
-      if (thr[idx] > bell * 0.72) continue;
-      const bright = flicker > 0.92;
-      g.fillStyle = bright ? 'rgba(255, 224, 150, .85)' : flicker > 0.5 ? 'rgba(233, 169, 74, .45)' : 'rgba(170, 118, 52, .22)';
-      const d = bright ? ((val[idx] + ((t * 4) | 0)) % 10) : val[idx];
-      g.fillText(d, x * cell + cell / 2, y * cell + cell / 2);
-    }
+  const midY = h / 2;
+  const offset = (w - bars * step) / 2;
+  for (let i = 0; i < bars; i++) {
+    const env = Math.sin((i / Math.max(1, bars - 1)) * Math.PI);
+    const wave = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(t * sp[i] + ph[i]));
+    const bh = Math.max(6, wave * env * h * 0.58);
+    const x = offset + i * step + step * 0.3;
+    const bw = Math.max(3, step * 0.36);
+    const grad = g.createLinearGradient(0, midY - bh / 2, 0, midY + bh / 2);
+    grad.addColorStop(0, 'rgba(232, 184, 109, .08)');
+    grad.addColorStop(0.5, 'rgba(244, 162, 97, .42)');
+    grad.addColorStop(1, 'rgba(232, 184, 109, .08)');
+    g.fillStyle = grad;
+    g.fillRect(x, midY - bh / 2, bw, bh);
   }
 }
 
-/* ── Starry night canvas in Dawn/Status world ── */
-const dawnCanvas = $('canvas.dawn-sky');
-let dawnState = null;
-function sizeDawn() {
-  if (!dawnCanvas) return;
-  const box = fit(dawnCanvas, 2);
-  const r = rng(404);
-  dawnState = {
+/* ── Stage Spotlight Bokeh Canvas ── */
+const bokehCanvas = $('canvas.bokeh-sky');
+let bokehState = null;
+function sizeBokeh() {
+  if (!bokehCanvas) return;
+  const box = fit(bokehCanvas, 2);
+  const r = rng(509);
+  const cols = ['232, 184, 109', '244, 162, 97', '216, 195, 165'];
+  bokehState = {
     ...box,
-    stars: Array.from({ length: 75 }, () => ({
+    orbs: Array.from({ length: 24 }, () => ({
       x: r() * box.w,
-      y: r() * box.h * 0.85,
-      s: 0.7 + r() * 1.6,
+      y: r() * box.h,
+      rad: 18 + r() * 48,
+      col: cols[(r() * cols.length) | 0],
       ph: r() * 6.28,
-      sp: 0.6 + r() * 1.4,
+      sp: 0.25 + r() * 0.45,
     })),
   };
 }
-function drawDawn(t) {
-  if (!dawnState) return;
-  const { g, w, h, stars } = dawnState;
+function drawBokeh(t) {
+  if (!bokehState) return;
+  const { g, w, h, orbs } = bokehState;
   g.clearRect(0, 0, w, h);
-  for (const st of stars) {
-    const a = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t * st.sp + st.ph));
-    g.fillStyle = `rgba(241, 236, 224, ${a.toFixed(2)})`;
-    g.fillRect(st.x, st.y, st.s, st.s);
+  for (const o of orbs) {
+    const a = 0.025 + 0.045 * (0.5 + 0.5 * Math.sin(t * o.sp + o.ph));
+    const dx = Math.sin(t * 0.18 + o.ph) * 10;
+    const dy = Math.cos(t * 0.15 + o.ph) * 8;
+    const gr = g.createRadialGradient(o.x + dx, o.y + dy, 0, o.x + dx, o.y + dy, o.rad);
+    gr.addColorStop(0, `rgba(${o.col}, ${a.toFixed(3)})`);
+    gr.addColorStop(1, `rgba(${o.col}, 0)`);
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(o.x + dx, o.y + dy, o.rad, 0, Math.PI * 2);
+    g.fill();
   }
 }
 
 /* ── Layout & Loop Wiring ── */
 function sizeAll() {
-  forests.forEach(plant);
-  swarms.forEach(o => {
+  motesList.forEach(o => {
     o.box = fit(o.c, 2);
   });
-  sizeDigitBand();
-  sizeDawn();
+  rainCanvases.forEach(o => {
+    o.box = fit(o.c, 2);
+  });
+  sizeEqBand();
+  sizeBokeh();
   cacheSky();
   cacheReveal();
   cacheDrift();
   updateSky();
   updateReveal();
   updateDrift();
-  updateRidge();
   if (reduce) {
-    drawDigitBand(0);
-    drawDawn(0);
+    motesList.forEach(o => drawMotes(o, 0));
+    drawEqBand(0);
+    drawBokeh(0);
   }
 }
 
@@ -656,26 +509,29 @@ addEventListener(
       updateSky();
       updateReveal();
       updateDrift();
-      updateRidge();
     });
   },
   { passive: true }
 );
 
 if (!reduce) {
-  if (swarms.length) {
+  if (motesList.length) {
     whileVisible(
-      swarms.map(o => o.c),
-      t => swarms.forEach(o => drawSwarm(o, t))
+      motesList.map(o => o.c),
+      t => motesList.forEach(o => drawMotes(o, t))
     );
-    setTimeout(gust, 5500);
   }
-  if (digitBand) {
-    whileVisible(digitBand, t => drawDigitBand(t));
+  if (rainCanvases.length) {
+    whileVisible(
+      rainCanvases.map(o => o.c),
+      t => rainCanvases.forEach(o => drawRain(o, t))
+    );
   }
-  if (dawnCanvas) {
-    whileVisible(dawnCanvas, t => drawDawn(t));
+  if (eqBand) {
+    whileVisible(eqBand, t => drawEqBand(t));
   }
-  if (fox) foxLoop();
-  if (cricket && indexNav) cricketLoop();
+  if (bokehCanvas) {
+    whileVisible(bokehCanvas, t => drawBokeh(t));
+  }
+  if (jazzNote && indexNav) noteLoop();
 }
