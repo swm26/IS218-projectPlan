@@ -101,7 +101,7 @@ function board(el) {
   layers[orig] = make(orig, false);
   el.textContent = '';
   el.append(sr, layers[orig]);
-  for (const key of ['github', 'linkedin']) {
+  for (const key of ['github', 'loginat', 'linkedin']) {
     const s = el.dataset[key];
     if (s && !layers[s]) el.append((layers[s] = make(s, true)));
   }
