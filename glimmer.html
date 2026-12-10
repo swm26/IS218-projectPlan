@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glimmer | Shawn Murray</title>
+  <meta name="description" content="Play Glimmer — an HTML and WebGL third-person adventure co-developed by Shawn Murray.">
+  <meta name="theme-color" content="#1a100c">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},700)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip" href="#game">Skip to Glimmer</a>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar-name" href="index.html">Shawn Murray</a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="resume.html">Résumé</a>
+      <a href="profiles.html">Profiles</a>
+      <a href="https://swm26.github.io/IS218-study-tracker/" target="_blank" rel="noopener">Study Tracker ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero sub-hero" aria-labelledby="glimmer-title">
+      <div class="lamps" aria-hidden="true">
+        <span class="lamp lamp-1"></span>
+        <span class="lamp lamp-2"></span>
+      </div>
+      <canvas class="cafe-rain" aria-hidden="true"></canvas>
+      <canvas class="motes" data-motes="18 .18 .92" aria-hidden="true"></canvas>
+
+      <div class="hero-inner wrap" style="width:100%">
+        <p class="sec-kicker">Group Build · HTML &amp; WebGL</p>
+        <h1 id="glimmer-title" class="sec-title">Play <em>Glimmer</em></h1>
+        <p class="sec-sub">A third-person dark-fantasy WebGL adventure. Find the moonbow and arrows, climb the cliff, ward three trail trolls, and relight the keep lantern.</p>
+      </div>
+    </section>
+
+    <section class="world-booth" id="game" data-sky="#18100d #120b09" data-glow="232 184 109 .13 72 14 64 52">
+      <div class="wrap">
+        <div class="stage" data-reveal>
+          <div class="game-frame" tabindex="-1">
+            <figure class="game-cover">
+              <img src="https://modrilexx.github.io/Glimmer/glimmer.webp" alt="Glimmer WebGL preview showing the moonlit forest trail, watermill, and keep" loading="eager">
+            </figure>
+            <button class="play-big" type="button" data-launch-glimmer>▶ Play Glimmer</button>
+          </div>
+          <div class="frame-tools" hidden>
+            <span class="card-meta" style="margin:0">Running embedded build from modrilexx.github.io/Glimmer</span>
+            <div class="frame-tools-btns">
+              <button type="button" data-fullscreen>Fullscreen</button>
+              <button type="button" data-close>Close game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid" data-reveal>
+          <article class="card">
+            <div class="card-head">
+              <h3>About the Project</h3>
+              <span class="badge done">Playable</span>
+            </div>
+            <p class="card-meta">HTML · CSS · JavaScript · WebGL · Team Development</p>
+            <dl class="meta-dl">
+              <div>
+                <dt>What it is</dt>
+                <dd>An original procedural 3D browser adventure built directly in HTML, JavaScript, and WebGL with no external game engine.</dd>
+              </div>
+              <div>
+                <dt>My role</dt>
+                <dd>Co-developer on the team building and testing the browser game experience.</dd>
+              </div>
+            </dl>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://github.com/Modrilexx/Glimmer" target="_blank" rel="noopener">GitHub Repository ↗</a>
+              <a class="btn" href="https://modrilexx.github.io/Glimmer/" target="_blank" rel="noopener">Open Standalone ↗</a>
+              <a class="btn" href="projects.html">← All Projects</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Controls</h3>
+            </div>
+            <p class="card-meta">Desktop keyboard &amp; mouse · Touch controls supported on mobile</p>
+            <ul class="controls-grid">
+              <li><strong>W A S D</strong>Move character</li>
+              <li><strong>Right-Drag</strong>Orbit camera look</li>
+              <li><strong>Hold F</strong>Climb marked stone</li>
+              <li><strong>Q / Left Click</strong>Shoot moonbow</li>
+              <li><strong>Space</strong>Dive / vault</li>
+              <li><strong>E</strong>Pick up / light lantern</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Shawn Murray</p>
+    <p class="foot-links">
+      <a href="https://github.com/swm26" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shawn-murray-280a5b278/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:shawnmurray1048470@gmail.com">Email</a>
+    </p>
+    <p class="foot-note">IS218 · Fall 2026 · NJIT · Last updated 12/10/2026 · Items marked Draft or In progress are not finished.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const stage = document.querySelector('.stage');
+      if (!stage) return;
+      const frame = stage.querySelector('.game-frame');
+      const launch = stage.querySelector('[data-launch-glimmer]');
+      const tools = stage.querySelector('.frame-tools');
+      const fsBtn = stage.querySelector('[data-fullscreen]');
+      const closeBtn = stage.querySelector('[data-close]');
+      const GAME_URL = 'https://modrilexx.github.io/Glimmer/';
+
+      launch?.addEventListener('click', () => {
+        if (frame.querySelector('iframe')) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = GAME_URL;
+        iframe.title = 'Glimmer — HTML and WebGL game';
+        iframe.allow = 'fullscreen';
+        iframe.setAttribute('allowfullscreen', '');
+        frame.append(iframe);
+        frame.classList.add('playing');
+        tools.hidden = false;
+        iframe.addEventListener('load', () => iframe.focus(), { once: true });
+      });
+
+      fsBtn?.addEventListener('click', () => {
+        if (document.fullscreenElement) document.exitFullscreen?.();
+        else frame.requestFullscreen?.();
+      });
+
+      closeBtn?.addEventListener('click', () => {
+        if (document.fullscreenElement) document.exitFullscreen?.();
+        frame.querySelector('iframe')?.remove();
+        frame.classList.remove('playing');
+        tools.hidden = true;
+        launch?.focus();
+      });
+    })();
+  </script>
+</body>
+
+</html>
