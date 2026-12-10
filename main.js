@@ -535,3 +535,40 @@ if (!reduce) {
   }
   if (jazzNote && indexNav) noteLoop();
 }
+
+/* ── Embedded Glimmer WebGL launcher ── */
+const GLIMMER_URL = 'https://modrilexx.github.io/Glimmer/';
+$$('.stage').forEach(stage => {
+  const frame = $('.game-frame', stage);
+  const launch = $('[data-launch-glimmer]', stage);
+  const tools = $('.frame-tools', stage);
+  const fsBtn = $('[data-fullscreen]', stage);
+  const closeBtn = $('[data-close]', stage);
+  if (!frame || !launch) return;
+
+  launch.addEventListener('click', () => {
+    if ($('iframe', frame)) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = GLIMMER_URL;
+    iframe.title = 'Glimmer — HTML and WebGL game';
+    iframe.allow = 'fullscreen';
+    iframe.setAttribute('allowfullscreen', '');
+    frame.append(iframe);
+    frame.classList.add('playing');
+    if (tools) tools.hidden = false;
+    iframe.addEventListener('load', () => iframe.focus(), { once: true });
+  });
+
+  fsBtn?.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else frame.requestFullscreen?.();
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    $('iframe', frame)?.remove();
+    frame.classList.remove('playing');
+    if (tools) tools.hidden = true;
+    launch.focus();
+  });
+});

@@ -360,6 +360,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 
 /* ── Cards, Grids & Editorial Content ── */
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+.card-wide { grid-column: 1 / -1; }
 .card {
   position: relative; padding: clamp(22px, 3vw, 36px);
   border: 1px solid var(--line); border-top: 4px solid var(--brass); border-radius: 4px;
@@ -454,6 +455,7 @@ tr:last-child td { border-bottom: 0; }
 
 /* ── Embedded WebGL Game Stage ── */
 .stage { position: relative; max-width: 1120px; margin: 0 auto 40px; }
+.card .stage { margin: 18px auto 24px; }
 .game-frame {
   position: relative; aspect-ratio: 16 / 9; overflow: hidden;
   border: 1px solid rgba(232, 184, 109, .32); border-radius: 4px;

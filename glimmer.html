@@ -116,45 +116,6 @@
     </p>
     <p class="foot-note">IS218 · Fall 2026 · NJIT · Last updated 12/10/2026 · Items marked Draft or In progress are not finished.</p>
   </footer>
-
-  <script>
-    (function () {
-      const stage = document.querySelector('.stage');
-      if (!stage) return;
-      const frame = stage.querySelector('.game-frame');
-      const launch = stage.querySelector('[data-launch-glimmer]');
-      const tools = stage.querySelector('.frame-tools');
-      const fsBtn = stage.querySelector('[data-fullscreen]');
-      const closeBtn = stage.querySelector('[data-close]');
-      const GAME_URL = 'https://modrilexx.github.io/Glimmer/';
-
-      launch?.addEventListener('click', () => {
-        if (frame.querySelector('iframe')) return;
-        const iframe = document.createElement('iframe');
-        iframe.src = GAME_URL;
-        iframe.title = 'Glimmer — HTML and WebGL game';
-        iframe.allow = 'fullscreen';
-        iframe.setAttribute('allowfullscreen', '');
-        frame.append(iframe);
-        frame.classList.add('playing');
-        tools.hidden = false;
-        iframe.addEventListener('load', () => iframe.focus(), { once: true });
-      });
-
-      fsBtn?.addEventListener('click', () => {
-        if (document.fullscreenElement) document.exitFullscreen?.();
-        else frame.requestFullscreen?.();
-      });
-
-      closeBtn?.addEventListener('click', () => {
-        if (document.fullscreenElement) document.exitFullscreen?.();
-        frame.querySelector('iframe')?.remove();
-        frame.classList.remove('playing');
-        tools.hidden = true;
-        launch?.focus();
-      });
-    })();
-  </script>
 </body>
 
 </html>
